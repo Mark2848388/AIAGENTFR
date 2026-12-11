@@ -20,7 +20,7 @@ class AgentCityApp extends StatelessWidget {
         ),
         fontFamily: 'Roboto',
         useMaterial3: true,
-        cardTheme: CardTheme(
+        cardTheme: CardThemeData(
           color: const Color(0xFF141B2A),
           elevation: 0,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

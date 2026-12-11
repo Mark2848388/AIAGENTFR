@@ -23,18 +23,18 @@ class _CityViewState extends State<CityView> with SingleTickerProviderStateMixin
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(22),
       gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF1C2940), Color(0xFF101827), Color(0xFF101D27)]),
-      border: Border.all(color: Colors.white.withOpacity(.07)),
+      border: Border.all(color: Colors.white.withValues(alpha: .07)),
     ),
     clipBehavior: Clip.antiAlias,
     child: Stack(children: [
       Positioned.fill(child: CustomPaint(painter: _GridPainter())),
-      Positioned(left: 16, top: 15, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: const [
+      const Positioned(left: 16, top: 15, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('ЦИФРОВОЙ МЕГАПОЛИС', style: TextStyle(fontSize: 9, letterSpacing: 1.8, color: Color(0xFF72D6C1), fontWeight: FontWeight.bold)),
         SizedBox(height: 4),
         Text('Город работает', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
       ])),
       Positioned.fill(child: AnimatedBuilder(animation: controller, builder: (_, __) => CustomPaint(painter: _CityPainter(controller.value)))),
-      Positioned(right: 14, bottom: 12, child: Row(children: const [
+      const Positioned(right: 14, bottom: 12, child: Row(children: [
         Icon(Icons.circle, size: 7, color: Color(0xFF72D6C1)),
         SizedBox(width: 5),
         Text('СИСТЕМА ГОТОВА', style: TextStyle(fontSize: 8, letterSpacing: 1, color: Colors.white60)),
@@ -46,7 +46,7 @@ class _CityViewState extends State<CityView> with SingleTickerProviderStateMixin
 class _GridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final p = Paint()..color = Colors.white.withOpacity(.035)..strokeWidth = 1;
+    final p = Paint()..color = Colors.white.withValues(alpha: .035)..strokeWidth = 1;
     for (double x = 0; x < size.width; x += 24) { canvas.drawLine(Offset(x, 0), Offset(x, size.height), p); }
     for (double y = 0; y < size.height; y += 24) { canvas.drawLine(Offset(0, y), Offset(size.width, y), p); }
   }
@@ -78,10 +78,10 @@ class _CityPainter extends CustomPainter {
       final paint = Paint()..color = b.$5;
       canvas.drawRRect(RRect.fromRectAndRadius(rect, const Radius.circular(3)), paint);
       final side = Path()..moveTo(rect.right, rect.top+5)..lineTo(rect.right+10, rect.top-2)..lineTo(rect.right+10, rect.bottom-4)..lineTo(rect.right, rect.bottom)..close();
-      canvas.drawPath(side, Paint()..color = b.$5.withOpacity(.55));
+      canvas.drawPath(side, Paint()..color = b.$5.withValues(alpha: .55));
       for (double y = rect.top+10; y < rect.bottom-5; y += 13) {
         for (double x = rect.left+7; x < rect.right-3; x += 11) {
-          final glow = Paint()..color = const Color(0xFF72D6C1).withOpacity(.45 + .35*math.sin(t*math.pi*2+x+y).abs());
+          final glow = Paint()..color = const Color(0xFF72D6C1).withValues(alpha: .45 + .35*math.sin(t*math.pi*2+x+y).abs());
           canvas.drawRect(Rect.fromLTWH(x, y, 4, 5), glow);
         }
       }
@@ -93,7 +93,7 @@ class _CityPainter extends CustomPainter {
       final y = baseY-10 + math.sin(t*math.pi*2+i)*3;
       final robot = Paint()..color = i==1 ? const Color(0xFFFFC078) : const Color(0xFF72D6C1);
       canvas.drawCircle(Offset(x,y), 5, robot);
-      canvas.drawCircle(Offset(x,y), 9, Paint()..color = robot.color.withOpacity(.12));
+      canvas.drawCircle(Offset(x,y), 9, Paint()..color = robot.color.withValues(alpha: .12));
     }
   }
   @override

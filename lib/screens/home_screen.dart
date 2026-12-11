@@ -84,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 22),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               const Text('Команды агентов', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              Text('6 подразделений', style: TextStyle(color: Colors.white.withOpacity(.45), fontSize: 11)),
+              Text('6 подразделений', style: TextStyle(color: Colors.white.withValues(alpha: .45), fontSize: 11)),
             ]),
             const SizedBox(height: 10),
             _agents(),
@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
             if (error != null)
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: Colors.red.withOpacity(.12), borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(color: Colors.red.withValues(alpha: .12), borderRadius: BorderRadius.circular(12)),
                 child: Text('Подключение: $error', style: const TextStyle(color: Colors.redAccent, fontSize: 12)),
               ),
             if (loading && tasks.isEmpty) const Center(child: Padding(
@@ -112,7 +112,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _metric(String label, String value, IconData icon) => Expanded(child: Container(
     padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 10),
-    decoration: BoxDecoration(color: const Color(0xFF141B2A), borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.white.withOpacity(.05))),
+    decoration: BoxDecoration(color: const Color(0xFF141B2A), borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.white.withValues(alpha: .05))),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Icon(icon, size: 17, color: const Color(0xFF72D6C1)),
       const SizedBox(height: 8),
@@ -134,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
       crossAxisCount: 3, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
       childAspectRatio: 1.45, crossAxisSpacing: 8, mainAxisSpacing: 8,
       children: items.map((e) => Container(
-        decoration: BoxDecoration(color: const Color(0xFF141B2A), borderRadius: BorderRadius.circular(15), border: Border.all(color: e.$4.withOpacity(.16))),
+        decoration: BoxDecoration(color: const Color(0xFF141B2A), borderRadius: BorderRadius.circular(15), border: Border.all(color: e.$4.withValues(alpha: .16))),
         padding: const EdgeInsets.all(10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Icon(e.$3, color: e.$4, size: 20),

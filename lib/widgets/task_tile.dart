@@ -22,7 +22,7 @@ class TaskTile extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(color: const Color(0xFF141B2A), borderRadius: BorderRadius.circular(16)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(width: 38, height: 38, decoration: BoxDecoration(color: color.withOpacity(.12), borderRadius: BorderRadius.circular(12)), child: Icon(done ? Icons.check : failed ? Icons.error_outline : Icons.smart_toy_outlined, color: color, size: 19)),
+        Container(width: 38, height: 38, decoration: BoxDecoration(color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(12)), child: Icon(done ? Icons.check : failed ? Icons.error_outline : Icons.smart_toy_outlined, color: color, size: 19)),
         const SizedBox(width: 11),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(task.title, style: const TextStyle(fontWeight: FontWeight.w700)),
