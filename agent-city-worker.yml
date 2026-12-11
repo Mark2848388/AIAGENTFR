@@ -1,0 +1,37 @@
+name: Agent City Worker
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: worker/package.json
+      - name: Install worker dependencies
+        working-directory: worker
+        run: npm install --omit=dev
+      - name: Process one queued task
+        working-directory: worker
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MODEL_BASE_URL: ${{ secrets.MODEL_BASE_URL }}
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          TARGET_REPOSITORY: ${{ secrets.TARGET_REPOSITORY }}
+          GH_PUBLISH_TOKEN: ${{ secrets.GH_PUBLISH_TOKEN }}
+        run: npm run work
+      - name: Upload generated ZIP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-city-output-${{ github.run_id }}
+          path: worker/agent-city-*.zip
+          if-no-files-found: ignore
+          retention-days: 14
